@@ -5,7 +5,7 @@ module.exports = {
       'features/support/**/*.js',
       'features/step-definitions/**/*.js',
     ],
-    format: ['progress'],
+    format: ['progress', 'html:reports/cucumber.html'],
     publishQuiet: true,
   },
 };
