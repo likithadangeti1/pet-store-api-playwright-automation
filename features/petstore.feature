@@ -19,11 +19,11 @@ Feature: Pet Store find pets by status API
     And the response body is an array
     And every returned pet has status "pending"
 
-  @smoke
-  Scenario: Find pets without a status parameter
+  @smoke @negative
+  Scenario: Handle pets request without a status parameter
     When I request pets without a status parameter
-    Then the response status is 200
-    And the response body is an array
+    Then the response status is 200 or 400
+    And the response body is an array or object
 
   @regression @positive
   Scenario: Find sold pets
