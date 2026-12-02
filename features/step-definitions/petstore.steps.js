@@ -19,6 +19,13 @@ Then('the response status is {int}', function (expectedStatus) {
   assert.equal(this.response.status(), expectedStatus);
 });
 
+Then('the response status is {int} or {int}', function (firstStatus, secondStatus) {
+  assert.ok(
+    [firstStatus, secondStatus].includes(this.response.status()),
+    `Expected response status ${firstStatus} or ${secondStatus}, got ${this.response.status()}`
+  );
+});
+
 Then('the response content type includes {string}', function (expectedContentType) {
   const contentType = this.response.headers()['content-type'] || '';
   assert.ok(
@@ -30,6 +37,14 @@ Then('the response content type includes {string}', function (expectedContentTyp
 Then('the response body is an array', async function () {
   this.pets = await this.response.json();
   assert.ok(Array.isArray(this.pets), 'Expected the response body to be an array');
+});
+
+Then('the response body is an array or object', async function () {
+  const body = await this.response.json();
+  assert.ok(
+    Array.isArray(body) || (body !== null && typeof body === 'object'),
+    'Expected the response body to be an array or object'
+  );
 });
 
 Then('the response body is an empty array', async function () {
